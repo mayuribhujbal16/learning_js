@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+</head>
+<body>
+    <script>
+        var a =["Mayuraa",16,"BE IT","Sftware Engineeer"];
+        document.write(a + "<br>");
+        a[3]= "Software Engineer";
+        document.write(a + "<br>");
+        delete a[2];
+        document.write(a + "<br>");
+
+    </script>
+    <script>
+    var b =["Mayuri","Broskii","Pratiksha","Dinesh","Shreya","Zebra","Apple"];
+    document.write(b+"<br>");
+    b.sort();
+    document.write(b+"<br>");
+    b.reverse();
+    document.write(b+"<br>"); 
+    
+    </script>
+    <script>
+        var c =["Broskii","Dinesh","Akash","Pratiksha","Shreya","Kalpesh","Manali"];
+        c.pop(); // used for delete last names(last in last out)
+        c.pop();
+        document.write(c+ "<br>");
+        c.push("Tanmay"); //use for add names at last 
+         document.write(c+ "<br>");
+    </script>
+
+    <script>
+        //shift and unshift
+        var c=["Broskii","Dinesh","Akash","Pratiksha","Shreya","Kalpesh","Manali"];
+        document.write(c +"<br>");
+        c.shift();//delete first name of the string(FIFo) 
+        
+        document.write(c +"<br>");
+        c.unshift("Riya"); //using unshift here these names add's at the first of the string (first in first out(FIFO))
+        c.unshift("Siya"); 
+         document.write(c +"<br>");
+
+    </script>
+    <br>
+    <script>
+        var a =["Broskii","Dinesh","Akash","Pratiksha"];
+        var b = ["Shreya","Kalpesh","Manali"];
+        var e = ["Mayuri","Shubham","Bunty"];
+
+        var c =a.concat(b,e);
+        document.write(c + "<br>");
+        var d = c.join("/");
+        document.write(d + "<br>");
+    </script>
+</body>
+</html>

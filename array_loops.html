@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var mixArray =[16,"Mayuraa",true,16.04];
+        var mixArray2 =[1604,"Akanksha","India",410];
+        document.write("<b>Ffull Array </b>" + mixArray + mixArray2);
+    </script>
+
+
+    <script>
+        //addition of numbers using //////for loop\\\\\\
+        var array = [10,20,30,40,50,60];
+        sumFor = 0;
+        document.write("<h2>Using for loop </h2><ul>");
+        for (var i = 0; i < array.length; i++) {
+            document.write("<li>"+ array[i] + "</li>")
+        sumFor += array[i];
+        }
+        document.write("</ul>")
+        document.write("Total Sum Using for loop = "+ sumFor + "<hr>")
+    
+
+        //-----While loop------\\\\
+        sumWhile=0;
+        var m=0;
+        document.write("<h2> Using While Loop </h2><ul>");
+            while(j < array.length){
+                document.write("<li>" + array[j] +"</li>")
+                sumWhile += array[j];
+                j++;
+            }
+            document.write("</ul>")
+            document.write("Total sum using while loop=" +sumWhile + "<hr>");
+
+
+    </script>
+</body>
+</html>
