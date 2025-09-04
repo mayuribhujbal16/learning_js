@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Example</title>
+</head>
+<body>
+    <script> //object in array
+        var a ={
+            fname: "Mayuraa",
+            lname : "Bhujbal",
+            age : 21,
+            email: "mayuribhujbal@gmail.com",
+            friends :['Broskii','Shreya','Pratiksha','Dinesh','Akash'],
+            address: {
+                'country': 'India',//object in object
+                'city' : 'Pune'
+            },
+            phone: 9699319893
+        };
+        document.write("My Name is " + a.fname, "<br>My age is " + a.age, "<br>My Fav frd is " +a.friends[0], "<br>My country is " + a.address.country);
+    </script>
+    <script>//array in object  
+    var employee = [{name: 'Mayuri', age: 21,salary:50000},
+        {name:'Akanksha',age :23,salary:48000},
+        {name:'Dinesh',age :20,salary:46000},
+        {name:'Akash',age :22,salary:44000},
+    ];
+    consol.log(employee);
+    for(let a=0; a<employee.length; a++){
+
+    document.write(employee [a].name + employee [a].age + employee [a].salary + "<br>");
+    }
+
+
+    </script>
+    
+</body>
+</html>

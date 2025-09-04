@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Methods</title>
+</head>
+<body>
+    <script>
+        var now = new Date();
+        document.write(now.toDateString()+ "<br>");//Thu Sep 04 2025
+        document.write(now.getDate() + "<br>");//4
+        document.write(now.getMonth() + 1 +"<br>");//9
+        document.write(now.getDay() + "<br>");//4
+        document.write(now.getFullYear() + "<br>");//2025
+        document.write(now.getMinutes() + "<br>");//54
+        document.write(now.getHours() + "<br>"); //12
+        document.write(now.getSeconds() + "<br>"); //27
+        document.write(now.toLocaleDateString() + "<br>"); //4/9/2025
+        document.write(now.toLocaleTimeString() + "<br>"); //12:53:01 pm
+
+    </script>
+</body>
+</html>
