@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .form-wrapper {
+      max-width: 500px;
+      margin: auto;
+    }
+    .error {
+      color: #d9534f;
+      font-size: 0.9em;
+    }
+    #successAlert {
+      transition: opacity 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <div class="form-wrapper">
+      <form id="contactForm" class="p-4 rounded shadow bg-white" onsubmit="return validate()">
+
+        <!-- Name -->
+        <div class="mb-3">
+          <label for="userName" class="form-label">Your name</label>
+          <input type="text" class="form-control" id="userName" required />
+          <span class="error" id="nameError"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="userEmail" class="form-label">Your email</label>
+          <input type="email" class="form-control" id="userEmail" required />
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <!-- Mobile -->
+        <div class="mb-3">
+          <label for="userMobile" class="form-label">Your mobile number</label>
+          <input type="tel" class="form-control" id="userMobile" required />
+          <span class="error" id="mobileError"></span>
+        </div>
+
+        <!-- Message -->
+        <div class="mb-3">
+          <label for="userMessage" class="form-label">Your message</label>
+          <textarea class="form-control" id="userMessage" rows="4" required></textarea>
+          <span class="error" id="messageError"></span>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+          <label class="form-label d-block">Gender</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Male" />
+            <label class="form-check-label">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Female" />
+            <label class="form-check-label">Female</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Other" />
+            <label class="form-check-label">Other</label>
+          </div>
+          <span class="error" id="genderError"></span>
+        </div>
+
+        <!-- Terms -->
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="agreeTerms" required />
+          <label class="form-check-label" for="agreeTerms">I agree to the terms & conditions</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+      </form>
+
+      <!-- Success Alert -->
+      <div id="successAlert" class="alert alert-success mt-3 d-none" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function validate() {
+      let isValid = true;
+
+      const name = document.getElementById("userName").value.trim();
+      const email = document.getElementById("userEmail").value.trim();
+      const mobile = document.getElementById("userMobile").value.trim();
+      const message = document.getElementById("userMessage").value.trim();
+      const genderSelected = document.querySelector('input[name="gender"]:checked');
+      const agreeChecked = document.getElementById("agreeTerms").checked;
+
+      // Error spans
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const mobileError = document.getElementById("mobileError");
+      const messageError = document.getElementById("messageError");
+      const genderError = document.getElementById("genderError");
+
+      // Clear previous errors
+      nameError.textContent = "";
+      emailError.textContent = "";
+      mobileError.textContent = "";
+      messageError.textContent = "";
+      genderError.textContent = "";
+
+      // Name validation
+      if (name === "") {
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+      } else if (name.length < 3) {
+        nameError.textContent = "Name must be at least 3 characters.";
+        isValid = false;
+      }
+
+      // Email validation
+      if (email === "") {
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        isValid = false;
+      }
+
+      // Mobile validation
+      if (mobile === "") {
+        mobileError.textContent = "Please enter your mobile number.";
+        isValid = false;
+      } else if (!/^\d{10}$/.test(mobile)) {
+        mobileError.textContent = "Mobile number must be 10 digits.";
+        isValid = false;
+      }
+
+      // Message validation
+      if (message === "") {
+        messageError.textContent = "Please enter your message.";
+        isValid = false;
+      }
+
+      // Gender validation
+      if (!genderSelected) {
+        genderError.textContent = "Please select your gender.";
+        isValid = false;
+      }
+
+      // Terms validation
+      if (!agreeChecked) {
+        alert("You must agree to the terms & conditions.");
+        isValid = false;
+      }
+
+      // Show success alert
+      if (isValid) {
+        const alertBox = document.getElementById("successAlert");
+        alertBox.classList.remove("d-none");
+        alertBox.textContent = "🌸 Thank you for reaching out! We'll get back to you soon.";
+        setTimeout(() => {
+          alertBox.classList.add("d-none");
+        }, 5000);
+        document.getElementById("contactForm").reset();
+      }
+
+      return false; // Prevent default submission
+    }
+  </script>
+</body>
+</html>
